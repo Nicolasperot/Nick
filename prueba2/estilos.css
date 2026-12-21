@@ -239,3 +239,4 @@ footer .legal{margin-top:24px;max-width:80ch}
 /* el aviso de reCAPTCHA figura escrito debajo del formulario, por eso se oculta la insignia flotante */
 .grecaptcha-badge{visibility:hidden}
 .formu .legal{margin-top:16px}
+@media (min-width:761px) and (max-width:1000px){#destacadas{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}#destacadas h3{font-size:26px}}
