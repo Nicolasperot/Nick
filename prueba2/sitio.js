@@ -70,6 +70,44 @@
     addEventListener("scroll", pinta, {passive:true}); addEventListener("resize", pinta); pinta();
   }
 
+  /* índice de capítulos de Sobre Nick */
+  var caps = $(".caps");
+  if(caps){
+    var ls = $$("a",caps), sec = ls.map(function(a){ return $(a.getAttribute("href")); }), rot = $(".caps-n");
+    var ubicar = function(){
+      var k = -1; sec.forEach(function(x,i){ if(x.getBoundingClientRect().top < innerHeight*.45) k = i; });
+      caps.classList.toggle("ver", k >= 0 && $("footer.dark").getBoundingClientRect().top > innerHeight - 40);
+      ls.forEach(function(a,i){ if(i === k) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); });
+      if(k >= 0) rot.textContent = "Capítulo " + (k+1) + " de " + ls.length;
+    };
+    addEventListener("scroll", ubicar, {passive:true}); addEventListener("resize", ubicar); ubicar();
+    ls.forEach(function(a){ a.addEventListener("click", function(){ caps.open = false; }); });
+    d.addEventListener("click", function(e){ if(!caps.contains(e.target)) caps.open = false; });
+    addEventListener("keydown", function(e){ if(e.key === "Escape" && caps.open){ caps.open = false; $("summary",caps).focus(); } });
+  }
+
+  /* Método CAEI interactivo */
+  var tabs = $$(".letras [role=tab]");
+  if(tabs.length){
+    var act = 0, ir = function(k,foco){
+      act = (k + tabs.length) % tabs.length;
+      tabs.forEach(function(b,i){ var si = i === act; b.setAttribute("aria-selected",si); b.tabIndex = si ? 0 : -1; $("#et-"+i).hidden = !si; });
+      $("#sig").textContent = act === tabs.length-1 ? "Volver a empezar el ciclo" : "Siguiente etapa";
+      if(foco) tabs[act].focus();
+    };
+    tabs.forEach(function(b,i){ b.addEventListener("click", function(){ ir(i); }); b.addEventListener("keydown", function(e){ if(e.key === "ArrowRight"){ e.preventDefault(); ir(act+1,true); } if(e.key === "ArrowLeft"){ e.preventDefault(); ir(act-1,true); } }); });
+    $("#sig").addEventListener("click", function(){ ir(act+1); }); ir(0);
+  }
+
+  /* actividades con fecha confirmada */
+  var ag = $("#actividades"), hoy = new Date(); hoy = hoy.getFullYear() + "-" + ("0"+(hoy.getMonth()+1)).slice(-2) + "-" + ("0"+hoy.getDate()).slice(-2);
+  var prox = (window.ACTIVIDADES || []).filter(function(a){ return a.fecha >= hoy; }).sort(function(a,b){ return a.fecha < b.fecha ? -1 : 1; });
+  if(ag && prox.length){
+    ag.textContent = ""; var ul = el("ul","fechas");
+    prox.forEach(function(a){ var f = a.fecha.split("-"), li = el("li"), s = el("span"); li.append(el("b","",+f[2] + " de " + MES[f[1]-1].toLowerCase())); s.append(a.tipo + ". "); if(a.url){ var l = el("a","",a.titulo); l.href = a.url; s.append(l); } else s.append(a.titulo); if(a.lugar) s.append(" (" + a.lugar + ")"); li.append(s); ul.append(li); });
+    ag.append(ul);
+  }
+
   /* formularios. reCAPTCHA se carga recién cuando alguien empieza a completar uno */
   var cap;
   function captcha(){
