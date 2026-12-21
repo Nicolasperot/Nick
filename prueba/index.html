@@ -32,7 +32,7 @@ img{display:block;max-width:100%}
 .btn.g{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(6px)}
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:14px 28px;color:#fff;background:rgba(10,10,10,.55);backdrop-filter:blur(12px)}
-.nav .logo{font-family:'Instrument Serif',serif;font-size:26px;text-decoration:none;line-height:1}
+.nav .logo{font-family:'Instrument Serif',serif;font-size:26px;text-decoration:none;line-height:1;padding:10px 0}
 .nav nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px;font-weight:500}
 .nav nav a{text-decoration:none;padding:12px 0;opacity:.85}
 .nav nav a:hover{opacity:1}
@@ -100,17 +100,47 @@ footer nav a{padding:12px 0;color:#d6d6d6}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
 .js .rv.on{opacity:1;transform:none}
 @media (max-width:760px){
- body{font-size:17px}
+ body{font-size:17px;line-height:1.6}
+ h2{font-size:clamp(34px,9.4vw,44px)}
+ .wrap{padding:0 22px}
+ .nav{padding:10px 18px}
+ .nav .logo{font-size:24px}
  .nav nav{display:none}
  .nav .cta{display:inline-flex;min-height:44px;padding:8px 18px;font-size:14px}
- .steps{grid-template-columns:1fr}
- .hero>img{object-position:72% 20%}
- .hero::after{background:linear-gradient(0deg,rgba(10,10,10,.96) 0%,rgba(10,10,10,.75) 42%,rgba(10,10,10,.1) 75%)}
- .hero .in{padding-bottom:48px}
- .serv .row{grid-template-columns:1fr}
- .split .ph{min-height:420px}
- .mani,.serv,.caei,.end{padding-top:84px;padding-bottom:84px}
- .rec{padding-top:84px;padding-bottom:84px}
+ .btn{width:100%;justify-content:center;text-align:center}
+ .nav .btn{width:auto}
+ .hero{align-items:flex-end}
+ .hero>img{height:62%;object-position:74% 18%}
+ .hero::after{background:linear-gradient(0deg,#0a0a0a 0%,#0a0a0a 36%,rgba(10,10,10,.55) 52%,rgba(10,10,10,0) 72%)}
+ .hero .in{padding:0 22px 40px}
+ .hero h1{font-size:clamp(40px,11.5vw,52px);max-width:none}
+ .hero .who{margin-top:20px;gap:18px}
+ .hero .who p{font-size:16px;max-width:none}
+ .split{grid-template-columns:1fr}
+ .split .ph{order:-1;min-height:0;aspect-ratio:4/3}
+ .split .ph.tall{aspect-ratio:4/4.4}
+ .split .tx{padding:56px 22px 64px;gap:20px}
+ .three span{font-size:22px;padding:5px 16px}
+ .serv{padding:72px 0}
+ .serv h2{margin-bottom:36px!important}
+ .serv .row{grid-template-columns:1fr;gap:10px;padding:28px 0}
+ .serv .row:hover{padding-left:0}
+ .serv h3{font-size:30px}
+ .tray{padding:88px 0 72px}
+ .tray>img{object-position:50% 0;height:60%}
+ .facts{margin-top:48px;gap:30px}
+ .facts h3{font-size:27px}
+ .steps{grid-template-columns:1fr 1fr;gap:20px}
+ .steps h3{font-size:26px}
+ .steps p{font-size:15px}
+ .rec{padding:72px 0}
+ .grid4{margin-top:32px;gap:12px}
+ .card{min-height:0;gap:18px;padding:22px}
+ .card h3{font-size:28px}
+ .end{padding:80px 0}
+ .end h2{font-size:clamp(40px,11.5vw,52px)}
+ footer .wrap{flex-direction:column;align-items:flex-start}
+ footer nav{gap:0 20px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
@@ -145,13 +175,13 @@ footer nav a{padding:12px 0;color:#d6d6d6}
 <p class="tag rv">La idea</p>
 <h2 class="rv">La inteligencia artificial es una <em>decisión institucional</em></h2>
 <p class="rv">Incorporar IA es elegir qué tareas se delegan, qué criterios se sostienen y quién responde por cada resultado. Cuando una institución toma esas decisiones con claridad, la tecnología ordena el trabajo y libera tiempo para lo que importa.</p>
-<p class="big rv">En América Latina, esa adopción la deciden las instituciones del bien común.</p>
+<p class="big rv">Ponerla al servicio de las personas y del bien común es tarea de cada institución.</p>
 </div>
 <div class="ph"><img src="estudiantes.webp" alt="Estudiantes escuchando una exposición de Nick Perot, visto de espaldas" width="1672" height="941" loading="lazy" style="object-position:28% 50%"></div>
 </section>
 
 <section class="split">
-<div class="ph"><img src="sonrisa.webp" alt="Nick Perot sonriendo con un micrófono en la mano" width="1122" height="1402" loading="lazy" style="object-position:50% 22%"></div>
+<div class="ph tall"><img src="sonrisa.webp" alt="Nick Perot sonriendo con un micrófono en la mano" width="1122" height="1402" loading="lazy" style="object-position:50% 22%"></div>
 <div class="tx">
 <p class="tag rv">El campo de trabajo</p>
 <h2 class="rv">Tres disciplinas, <em>una misma pregunta</em></h2>
