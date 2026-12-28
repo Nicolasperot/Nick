@@ -46,18 +46,18 @@ html[data-modo=oscuro] dialog{background:#232126}}
 #pos{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--med);transform:scaleX(0);transform-origin:0 0;z-index:50;transition:transform .2s linear}
 .barra{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;height:64px;padding:0 clamp(10px,2.4vw,26px);background:var(--barra);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .ib{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--vio);transition:background .2s}.ib:hover{background:var(--hov)}
-.barra .tit{font:400 18px/1.2 var(--serif);color:var(--ink);text-decoration:none;white-space:nowrap}
+.barra .tit{font:400 18px/1.2 var(--serif);color:var(--ink);text-decoration:none;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}.barra>.ib{flex:none}@media(max-width:379px){#tv{display:none}}
 .vis{display:flex;gap:2px;padding:4px;border-radius:99px;background:var(--bruma)}
 .vis button{min-height:38px;padding:0 17px;border-radius:99px;font-size:14.5px;font-weight:500;color:var(--sec);transition:background .2s,color .2s}
 @media(any-pointer:coarse){.vis button{min-height:44px}}.vis button:hover{color:var(--ink)}.vis button{position:relative;z-index:1}.vis [aria-pressed=true]{color:var(--ink)}.mar{position:absolute;left:0;top:0;border-radius:99px;background:var(--pil);box-shadow:0 2px 8px var(--s1);transition:transform .36s var(--c),width .36s var(--c)}.mar.ya{transition:none}
-.busca{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--bruma);color:var(--sec);font-size:14.5px;transition:background .2s,color .2s}.busca:hover{background:var(--hov);color:var(--ink)}
+.busca{margin-left:auto;flex:none;white-space:nowrap;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--bruma);color:var(--sec);font-size:14.5px;transition:background .2s,color .2s}.busca:hover{background:var(--hov);color:var(--ink)}
 .busca svg{color:var(--vio)}.busca kbd{font:500 12.5px var(--sans);background:var(--alza);padding:2px 7px;border-radius:6px}
 .barra .vis{position:absolute;left:50%;transform:translateX(-50%)}.lg{display:none}@media(min-width:1340px){.lg{display:inline}}
 /* pantallas angostas y guía embebida: las vistas van en un renglón propio, que se retira al bajar y vuelve al subir */
 @media(max-width:1099px){html{scroll-padding-top:128px}.barra{height:58px}main{padding-top:50px}.barra .vis{left:0;right:0;top:100%;transform:none;justify-content:center;gap:clamp(0px,.8vw,6px);padding:0 6px 7px;border-radius:0;background:var(--hoja);transition:opacity .2s,translate .25s var(--c),visibility .25s}.barra .vis button{min-height:44px;padding:0 clamp(8px,2.5vw,17px);font-size:clamp(13.5px,3.8vw,15px)}.mar{background:var(--hov);box-shadow:none}.baja .barra .vis:not(:focus-within){opacity:0;visibility:hidden;translate:0 -10px}}
 @media(max-width:899px){.busca kbd{display:none}}
 #modo{color:var(--vio)}.sol,[data-modo=oscuro] .luna{display:none}[data-modo=oscuro] .sol{display:block}.busca+.ib{margin-left:-2px}
-@media(max-width:420px){.busca span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.busca{width:44px;padding:0;justify-content:center}}
+@media(max-width:560px){.busca span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.busca{width:44px;padding:0;justify-content:center}}
 
 /* indice */
 #idx{position:fixed;z-index:40;inset:0 auto 0 0;width:min(318px,88vw);background:var(--hoja);overflow-y:auto;overscroll-behavior:contain;padding:16px 14px 40px;visibility:hidden;translate:-102% 0;transition:translate .32s var(--c),visibility .32s;box-shadow:0 0 60px rgba(42,15,61,.22);scrollbar-width:thin;scrollbar-color:var(--lila2) transparent}
