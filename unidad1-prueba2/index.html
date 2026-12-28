@@ -207,7 +207,7 @@ dialog{border:0;padding:0;margin:9vh auto auto;width:min(640px,calc(100vw - 20px
 </style>
 </head>
 <body class="v-biblio">
-<script>/* vista e índice antes de dibujar, para que la página no se mueva al abrir */(function(b){try{var v=JSON.parse(localStorage.getItem("ep_unidad1_prueba2")).vista;if(/^(aprender|repasar|practicar)$/.test(v))b.className="v-"+v}catch(e){}if(matchMedia("(min-width:1140px)").matches)b.classList.add("conidx")})(document.body)</script>
+<script>/* vista e índice antes de dibujar, para que la página no se mueva al abrir */(function(b){var V=/^(biblio|aprender|repasar|practicar)$/,v="";try{var h=location.hash.slice(1),s=history.state,n=performance.getEntriesByType("navigation")[0];if(n&&n.type!=="navigate"&&s&&V.test(s.v)){v=s.v;b.dataset.sigue=1}else if(V.test(h))v=h;else if(/^sec-/.test(h))v="aprender";else if(/^bib-/.test(h))v="biblio";else v=JSON.parse(localStorage.getItem("ep_unidad1_prueba2")).vista}catch(e){}if(V.test(v))b.className="v-"+v;if(matchMedia("(min-width:1140px)").matches)b.classList.add("conidx")})(document.body)</script>
 <a class="salta" href="#sec-1">Ir al contenido</a>
 <div id="pos" aria-hidden="true"></div>
 <header class="barra"><button type="button" class="ib" id="bidx" aria-controls="idx" aria-expanded="false" aria-label="Mostrar el índice"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h9M3 14.500h14"/></svg></button><a class="tit" href="#inicio">Unidad 1<span id="tv"></span></a><div class="vis" role="group" aria-label="Vista de la guía"><button type="button" data-vista="biblio">Bibliografía<span class="lg"> obligatoria</span></button><button type="button" data-vista="aprender">Aprender</button><button type="button" data-vista="repasar">Repasar</button><button type="button" data-vista="practicar">Practicar</button></div><button type="button" class="busca" id="bbus" aria-haspopup="dialog" aria-keyshortcuts="Control+K"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.6"/><path d="m13.2 13.2 4 4"/></svg><span>Buscar en la unidad</span><kbd>Ctrl K</kbd></button><button type="button" class="ib" id="modo" aria-pressed="false" aria-label="Modo oscuro" title="Modo oscuro"><svg class="i luna" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.200A7 7 0 0 1 7.800 3.500 7 7 0 1 0 16.500 12.200z"/></svg><svg class="i sol" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.600"/><path d="M10 1.800v2M10 16.200v2M1.800 10h2M16.200 10h2M4.200 4.200l1.400 1.400M14.400 14.400l1.400 1.400M15.800 4.200l-1.400 1.400M5.600 14.400l-1.400 1.400"/></svg></button></header>
@@ -995,10 +995,10 @@ mo.onclick=()=>{const o=H.dataset.modo!=='oscuro';o?H.dataset.modo='oscuro':dele
 /* vistas */
 const NV={biblio:'Bibliografía',aprender:'Aprender',repasar:'Repasar',practicar:'Practicar'};
 const lugar={},comienzo=v=>v==='biblio'?$('#biblio'):v==='aprender'?$('#recorrido'):v==='repasar'?$('#sec-1'):$('.ap:not(.sinpr)');
-const vista=(v,quedar)=>{if(!tiene(NV,v))v='biblio';const ant=st.vista;if(v!==ant)lugar[ant]=scrollY;st.vista=v;guarda();gCierra();B.classList.remove('v-biblio','v-aprender','v-repasar','v-practicar');B.classList.add('v-'+v);$$('[data-vista]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vista===v));$('#tv').textContent=' · '+NV[v];
+const vista=(v,quedar)=>{if(!tiene(NV,v))v='biblio';const ant=st.vista;if(v!==ant)lugar[ant]=scrollY;if(!quedar)marca();st.vista=v;guarda();gCierra();B.classList.remove('v-biblio','v-aprender','v-repasar','v-practicar');B.classList.add('v-'+v);$$('[data-vista]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vista===v));$('#tv').textContent=' · '+NV[v];
  $$('#idx [data-s]').forEach(li=>{li.hidden=!document.getElementById(li.dataset.s).offsetParent});$$('#idx h2').forEach(h=>h.hidden=!h.nextElementSibling.querySelector('li:not([hidden])'));cuenta();traza();espia();
  /* cada vista empieza por su comienzo y, al volver, retoma donde quedó */
- if(!quedar){const d=comienzo(v),y=d.getBoundingClientRect().top+scrollY;if(v!==ant&&lugar[v]>y)scrollTo({top:lugar[v],behavior:'instant'});else lleva(d,v===ant?'smooth':'instant');$('#aviso').textContent='Vista '+NV[v]}};
+ if(!quedar){const d=comienzo(v),y=d.getBoundingClientRect().top+scrollY;if(v!==ant&&lugar[v]>y)scrollTo({top:lugar[v],behavior:'instant'});else lleva(d,v===ant?'smooth':'instant');$('#aviso').textContent='Vista '+NV[v];/* la dirección acompaña a la vista elegida */anota('#'+v)}};
 $$('[data-vista]').forEach(b=>b.onclick=()=>vista(b.dataset.vista));
 
 /* indice */
@@ -1112,10 +1112,11 @@ const cf=$('#conf');$('#borra').onclick=()=>cf.showModal();$('#cno').onclick=()=
 const cerr=[];addEventListener('beforeprint',()=>$$('details:not([open])').forEach(d=>{cerr.push(d);d.open=true}));addEventListener('afterprint',()=>cerr.splice(0).forEach(d=>d.open=false));
 /* si la guía está abierta en dos pestañas, comparten el avance; cada una conserva su vista */
 addEventListener('storage',e=>{if(e.key!==K||!e.newValue)return;const v=st.vista;st=lee(e.newValue);st.vista=v;pintaE();pintaK();pintaA();pintaQ();pintaT()});
-const alAncla=()=>{let d=null;try{d=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{/* ancla mal escrita */}if(d){ir(d);lleva(d,'instant')}};
-addEventListener('hashchange',()=>{const d=document.getElementById(location.hash.slice(1));if(d&&!d.offsetParent)alAncla()});
-pintaE();pintaK();pintaA();indice(ancho.matches);vista(st.vista,true);
-if(location.hash)alAncla();
+const alAncla=()=>{const h=location.hash.slice(1);if(tiene(NV,h)){vista(h,true);lleva(comienzo(h),'instant');return}let d=null;try{d=document.getElementById(decodeURIComponent(h))}catch{/* ancla mal escrita */}if(d){ir(d);lleva(d,'instant')}};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1),d=document.getElementById(h);if(tiene(NV,h)?h!==st.vista:d&&!d.offsetParent)alAncla()});
+pintaE();pintaK();pintaA();indice(ancho.matches);vista((B.className.match(/v-(\w+)/)||[])[1],true);
+/* al actualizar se conserva la vista y el renglón; un enlace nuevo va a donde indica */
+if(location.hash&&!B.dataset.sigue)alAncla();marca();
 })();
 </script>
 </body>
